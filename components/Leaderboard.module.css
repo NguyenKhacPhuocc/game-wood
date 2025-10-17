@@ -1,0 +1,81 @@
+.leaderboardContainer {
+    margin-top: 30px;
+    padding: 20px;
+    border-radius: 16px;
+    background-color: rgba(0, 0, 0, 0.2);
+    color: #f0f0f0;
+    max-width: 600px;
+    margin-left: auto;
+    margin-right: auto;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.title {
+    text-align: center;
+    margin-bottom: 20px;
+    color: #4fa3ff;
+    font-size: 1.8rem;
+}
+
+.controls {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.button {
+    background: #4fa3ff;
+    color: #fff;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 500;
+    transition: background 0.3s ease;
+}
+
+.button:hover {
+    background: #3a8de8;
+}
+
+.error {
+    color: #ff5c5c;
+    text-align: center;
+}
+
+.tableContainer {
+    max-height: 300px;
+    overflow-y: auto;
+    border-radius: 8px;
+}
+
+.table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.header {
+    padding: 12px;
+    text-align: left;
+    font-weight: 600;
+    color: #ffffff;
+    border-bottom: 2px solid #4fa3ff;
+    background-color: rgba(0, 0, 0, 0.995);
+    position: sticky;
+    top: 0;
+    z-index: 1;
+}
+
+.cell {
+    padding: 10px 12px;
+    border-bottom: 1px solid #333;
+}
+
+.row:nth-child(even) {
+    background-color: rgba(0, 0, 0, 0.1);
+}
+
+.emptyMessage {
+    text-align: center;
+    margin-top: 16px;
+    color: #aaa;
+}

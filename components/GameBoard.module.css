@@ -1,0 +1,314 @@
+.gameContainer {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    background: rgba(0, 0, 0, 0.2);
+    border-radius: 24px;
+    padding: 30px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.gameHeader {
+    text-align: center;
+    margin-bottom: 10px;
+}
+
+.gameHeader h1 {
+    font-size: 2.8rem;
+    color: #fff;
+    padding-top: 10px;
+    text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.3);
+}
+
+.score {
+    font-size: 1.8rem;
+    font-weight: bold;
+    color: #e74c3c;
+    background: linear-gradient(45deg, #f1c40f, #e74c3c);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.gameContent {
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+}
+
+.gameBoard {
+    display: grid;
+    grid-template-columns: repeat(9, 1fr);
+    grid-template-rows: repeat(9, 1fr);
+    gap: 2px;
+    background: #2c3e50;
+    border: 3px solid #2c3e50;
+    border-radius: 12px;
+    padding: 6px;
+    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.3);
+    touch-action: none;
+    -webkit-touch-callout: none;
+    -webkit-user-select: none;
+    -khtml-user-select: none;
+    -moz-user-select: none;
+    -ms-user-select: none;
+    position: relative;
+}
+
+.gridCell {
+    border-radius: 4px;
+    transition: all 0.2s ease;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.gridCell.empty {
+    background: #34495e;
+}
+
+.gridCell.filled {
+    box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.2);
+    border: 1px solid rgba(0, 0, 0, 0.1);
+}
+
+.sidePanel {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    min-width: 200px;
+}
+
+.sidePanel h3 {
+    color: #fff;
+    font-size: 1.4rem;
+    text-align: center;
+    margin-bottom: 10px;
+}
+
+.nextPiecesContainer {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(70px, 1fr));
+    gap: 15px;
+    align-items: center;
+}
+
+.nextPiece {
+    cursor: grab;
+    background: rgba(0, 0, 0, 0.2);
+    border-radius: 12px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    user-select: none;
+    position: relative;
+    touch-action: none;
+    -webkit-touch-callout: none;
+    -webkit-user-select: none;
+    -khtml-user-select: none;
+    -moz-user-select: none;
+    -ms-user-select: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 70px;
+    min-width: 70px;
+}
+
+.nextPiece:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 8px 15px rgba(0, 0, 0, 0.3);
+    border-color: #3498db;
+    z-index: 10;
+}
+
+.nextPiece:active {
+    cursor: grabbing;
+    transform: translateY(-15px) scale(0.2);
+    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.3);
+    z-index: 15;
+}
+
+.piece {
+    position: relative;
+    display: inline-block;
+    overflow: visible;
+}
+
+.pieceBlock {
+    border-radius: 2px;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
+}
+
+.dragPreview {
+    pointer-events: none;
+    z-index: 1000;
+    opacity: 0.9;
+    transform: rotate(5deg);
+    position: fixed;
+    will-change: transform;
+    left: 0;
+    top: 0;
+    transition: none;
+    display: none;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+}
+
+.ghostPiece {
+    pointer-events: none;
+    z-index: 1;
+    animation: ghostPulse 1.5s ease-in-out infinite;
+    transform: translateZ(0);
+    /* Hardware acceleration */
+}
+
+.ghostBlock {
+    pointer-events: none;
+    animation: ghostGlow 1.5s ease-in-out infinite;
+}
+
+@keyframes ghostPulse {
+
+    0%,
+    100% {
+        opacity: 0.6;
+        transform: scale(1);
+    }
+
+    50% {
+        opacity: 0.9;
+        transform: scale(1.02);
+    }
+}
+
+@keyframes ghostGlow {
+
+    0%,
+    100% {
+        box-shadow: 0 0 8px rgba(255, 255, 255, 0.6);
+    }
+
+    50% {
+        box-shadow: 0 0 20px rgba(255, 255, 255, 0.9);
+    }
+}
+
+.gameOver {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.8);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    z-index: 2000;
+    color: white;
+    text-align: center;
+}
+
+.gameOver h2 {
+    font-size: 3.5rem;
+    margin-bottom: 20px;
+    color: #e74c3c;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+}
+
+.gameOver p {
+    font-size: 1.5rem;
+    margin-bottom: 15px;
+    color: #f39c12;
+}
+
+.restartButton {
+    background: linear-gradient(45deg, #3498db, #2980b9);
+    color: white;
+    border: none;
+    padding: 18px 36px;
+    font-size: 1.4rem;
+    border-radius: 30px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+}
+
+.restartButton:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+    background: linear-gradient(45deg, #2980b9, #1f618d);
+}
+
+.loading {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 200px;
+    font-size: 1.5rem;
+    color: #fff;
+}
+
+/* Touch improvements */
+@media (hover: none) and (pointer: coarse) {
+    .nextPiece:hover {
+        transform: none;
+        box-shadow: none;
+        border-color: #dee2e6;
+    }
+
+    .nextPiece:active {
+        transform: translateY(-15px) scale(1.05);
+        box-shadow: 0 15px 30px rgba(0, 0, 0, 0.3);
+        z-index: 15;
+    }
+}
+
+/* Responsive design */
+@media (max-width: 768px) {
+    .gameContainer {
+        padding: 10px;
+    }
+
+    .gameContent {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .gameBoard {
+        width: 350px;
+        height: 350px;
+    }
+
+    .ghostPiece {
+        /* Điều chỉnh kích thước ghost piece cho mobile */
+        transform: translateZ(0);
+    }
+
+    .gameHeader h1 {
+        font-size: 2rem;
+    }
+
+    .sidePanel {
+        min-width: auto;
+        width: 100%;
+    }
+
+    .nextPiecesContainer {
+        flex-direction: row;
+        justify-content: center;
+        flex-wrap: wrap;
+    }
+}
+
+@media (max-width: 480px) {
+    .gameBoard {
+        width: 300px;
+        height: 300px;
+    }
+
+    .gameHeader h1 {
+        font-size: 1.8rem;
+    }
+
+    .score {
+        font-size: 1.2rem;
+    }
+}

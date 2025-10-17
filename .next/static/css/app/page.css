@@ -1,0 +1,521 @@
+/*!***************************************************************************************************************************************************************************************************************************************************************************!*\
+  !*** css ./node_modules/next/dist/build/webpack/loaders/css-loader/src/index.js??ruleSet[1].rules[12].oneOf[7].use[2]!./node_modules/next/dist/build/webpack/loaders/postcss-loader/src/index.js??ruleSet[1].rules[12].oneOf[7].use[3]!./components/GameBoard.module.css ***!
+  \***************************************************************************************************************************************************************************************************************************************************************************/
+.GameBoard_gameContainer__CSG7U {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    background: rgba(0, 0, 0, 0.2);
+    border-radius: 24px;
+    padding: 30px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.GameBoard_gameHeader__OmfQn {
+    text-align: center;
+    margin-bottom: 10px;
+}
+
+.GameBoard_gameHeader__OmfQn h1 {
+    font-size: 2.8rem;
+    color: #fff;
+    padding-top: 10px;
+    text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.3);
+}
+
+.GameBoard_score__9FOCg {
+    font-size: 1.8rem;
+    font-weight: bold;
+    color: #e74c3c;
+    background: linear-gradient(45deg, #f1c40f, #e74c3c);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.GameBoard_gameContent__efeCd {
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+}
+
+.GameBoard_gameBoard__8pWLf {
+    display: grid;
+    grid-template-columns: repeat(9, 1fr);
+    grid-template-rows: repeat(9, 1fr);
+    grid-gap: 2px;
+    gap: 2px;
+    background: #2c3e50;
+    border: 3px solid #2c3e50;
+    border-radius: 12px;
+    padding: 6px;
+    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.3);
+    touch-action: none;
+    -webkit-touch-callout: none;
+    -webkit-user-select: none;
+    -khtml-user-select: none;
+    -moz-user-select: none;
+    -ms-user-select: none;
+    position: relative;
+}
+
+.GameBoard_gridCell__71Gr4 {
+    border-radius: 4px;
+    transition: all 0.2s ease;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.GameBoard_gridCell__71Gr4.GameBoard_empty__rErQH {
+    background: #34495e;
+}
+
+.GameBoard_gridCell__71Gr4.GameBoard_filled__gcY1X {
+    box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.2);
+    border: 1px solid rgba(0, 0, 0, 0.1);
+}
+
+.GameBoard_sidePanel__gyyEu {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    min-width: 200px;
+}
+
+.GameBoard_sidePanel__gyyEu h3 {
+    color: #fff;
+    font-size: 1.4rem;
+    text-align: center;
+    margin-bottom: 10px;
+}
+
+.GameBoard_nextPiecesContainer__s7znj {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(70px, 1fr));
+    grid-gap: 15px;
+    gap: 15px;
+    align-items: center;
+}
+
+.GameBoard_nextPiece__8ElOw {
+    cursor: -webkit-grab;
+    cursor: grab;
+    background: rgba(0, 0, 0, 0.2);
+    border-radius: 12px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    user-select: none;
+    position: relative;
+    touch-action: none;
+    -webkit-touch-callout: none;
+    -webkit-user-select: none;
+    -khtml-user-select: none;
+    -moz-user-select: none;
+    -ms-user-select: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 70px;
+    min-width: 70px;
+}
+
+.GameBoard_nextPiece__8ElOw:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 8px 15px rgba(0, 0, 0, 0.3);
+    border-color: #3498db;
+    z-index: 10;
+}
+
+.GameBoard_nextPiece__8ElOw:active {
+    cursor: -webkit-grabbing;
+    cursor: grabbing;
+    transform: translateY(-15px) scale(0.2);
+    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.3);
+    z-index: 15;
+}
+
+.GameBoard_piece__bHbP3 {
+    position: relative;
+    display: inline-block;
+    overflow: visible;
+}
+
+.GameBoard_pieceBlock__RU78e {
+    border-radius: 2px;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
+}
+
+.GameBoard_dragPreview__8HqKK {
+    pointer-events: none;
+    z-index: 1000;
+    opacity: 0.9;
+    transform: rotate(5deg);
+    position: fixed;
+    will-change: transform;
+    left: 0;
+    top: 0;
+    transition: none;
+    display: none;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+}
+
+.GameBoard_ghostPiece__mbYm5 {
+    pointer-events: none;
+    z-index: 1;
+    animation: GameBoard_ghostPulse__V9pJl 1.5s ease-in-out infinite;
+    transform: translateZ(0);
+    /* Hardware acceleration */
+}
+
+.GameBoard_ghostBlock__ntvE_ {
+    pointer-events: none;
+    animation: GameBoard_ghostGlow__FbG0o 1.5s ease-in-out infinite;
+}
+
+@keyframes GameBoard_ghostPulse__V9pJl {
+
+    0%,
+    100% {
+        opacity: 0.6;
+        transform: scale(1);
+    }
+
+    50% {
+        opacity: 0.9;
+        transform: scale(1.02);
+    }
+}
+
+@keyframes GameBoard_ghostGlow__FbG0o {
+
+    0%,
+    100% {
+        box-shadow: 0 0 8px rgba(255, 255, 255, 0.6);
+    }
+
+    50% {
+        box-shadow: 0 0 20px rgba(255, 255, 255, 0.9);
+    }
+}
+
+.GameBoard_gameOver__lwaZA {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.8);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    z-index: 2000;
+    color: white;
+    text-align: center;
+}
+
+.GameBoard_gameOver__lwaZA h2 {
+    font-size: 3.5rem;
+    margin-bottom: 20px;
+    color: #e74c3c;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+}
+
+.GameBoard_gameOver__lwaZA p {
+    font-size: 1.5rem;
+    margin-bottom: 15px;
+    color: #f39c12;
+}
+
+.GameBoard_restartButton__a6FlT {
+    background: linear-gradient(45deg, #3498db, #2980b9);
+    color: white;
+    border: none;
+    padding: 18px 36px;
+    font-size: 1.4rem;
+    border-radius: 30px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+}
+
+.GameBoard_restartButton__a6FlT:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+    background: linear-gradient(45deg, #2980b9, #1f618d);
+}
+
+.GameBoard_loading__7OBKP {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 200px;
+    font-size: 1.5rem;
+    color: #fff;
+}
+
+/* Touch improvements */
+@media (hover: none) and (pointer: coarse) {
+    .GameBoard_nextPiece__8ElOw:hover {
+        transform: none;
+        box-shadow: none;
+        border-color: #dee2e6;
+    }
+
+    .GameBoard_nextPiece__8ElOw:active {
+        transform: translateY(-15px) scale(1.05);
+        box-shadow: 0 15px 30px rgba(0, 0, 0, 0.3);
+        z-index: 15;
+    }
+}
+
+/* Responsive design */
+@media (max-width: 768px) {
+    .GameBoard_gameContainer__CSG7U {
+        padding: 10px;
+    }
+
+    .GameBoard_gameContent__efeCd {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .GameBoard_gameBoard__8pWLf {
+        width: 350px;
+        height: 350px;
+    }
+
+    .GameBoard_ghostPiece__mbYm5 {
+        /* Điều chỉnh kích thước ghost piece cho mobile */
+        transform: translateZ(0);
+    }
+
+    .GameBoard_gameHeader__OmfQn h1 {
+        font-size: 2rem;
+    }
+
+    .GameBoard_sidePanel__gyyEu {
+        min-width: auto;
+        width: 100%;
+    }
+
+    .GameBoard_nextPiecesContainer__s7znj {
+        flex-direction: row;
+        justify-content: center;
+        flex-wrap: wrap;
+    }
+}
+
+@media (max-width: 480px) {
+    .GameBoard_gameBoard__8pWLf {
+        width: 300px;
+        height: 300px;
+    }
+
+    .GameBoard_gameHeader__OmfQn h1 {
+        font-size: 1.8rem;
+    }
+
+    .GameBoard_score__9FOCg {
+        font-size: 1.2rem;
+    }
+}
+/*!*********************************************************************************************************************************************************************************************************************************************************************************!*\
+  !*** css ./node_modules/next/dist/build/webpack/loaders/css-loader/src/index.js??ruleSet[1].rules[12].oneOf[7].use[2]!./node_modules/next/dist/build/webpack/loaders/postcss-loader/src/index.js??ruleSet[1].rules[12].oneOf[7].use[3]!./components/PlayerNameInput.module.css ***!
+  \*********************************************************************************************************************************************************************************************************************************************************************************/
+.PlayerNameInput_container__zwYOb {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-top: 10px;
+    height: 50px;
+}
+
+.PlayerNameInput_form__unrm2, .PlayerNameInput_display__5JyND {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: rgba(0, 0, 0, 0.2);
+    padding: 12px 16px;
+    border-radius: 12px;
+    color: #fff;
+    font-size: 16px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.PlayerNameInput_input__j5DRu {
+    flex: 1 1;
+    padding: 8px 12px;
+    font-size: 15px;
+    border: 1px solid #555;
+    border-radius: 8px;
+    outline: none;
+    color: #000;
+    min-width: 160px;
+    background: #f0f0f0;
+}
+
+.PlayerNameInput_button__7n12u {
+    padding: 8px 16px;
+    border: none;
+    border-radius: 8px;
+    background: #3498db;
+    color: #fff;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background 0.3s ease;
+}
+
+.PlayerNameInput_button__7n12u:hover {
+    background: #2980b9;
+}
+
+.PlayerNameInput_editButton__QBPnX {
+    background: #444;
+}
+
+.PlayerNameInput_editButton__QBPnX:hover {
+    background: #555;
+}
+
+.PlayerNameInput_playerName___qNQZ {
+    color: #3498db;
+    font-weight: bold;
+}
+
+/*!*****************************************************************************************************************************************************************************************************************************************************************************!*\
+  !*** css ./node_modules/next/dist/build/webpack/loaders/css-loader/src/index.js??ruleSet[1].rules[12].oneOf[7].use[2]!./node_modules/next/dist/build/webpack/loaders/postcss-loader/src/index.js??ruleSet[1].rules[12].oneOf[7].use[3]!./components/Leaderboard.module.css ***!
+  \*****************************************************************************************************************************************************************************************************************************************************************************/
+.Leaderboard_leaderboardContainer__WrZno {
+    margin-top: 30px;
+    padding: 20px;
+    border-radius: 16px;
+    background-color: rgba(0, 0, 0, 0.2);
+    color: #f0f0f0;
+    max-width: 600px;
+    margin-left: auto;
+    margin-right: auto;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.Leaderboard_title__Rii3l {
+    text-align: center;
+    margin-bottom: 20px;
+    color: #4fa3ff;
+    font-size: 1.8rem;
+}
+
+.Leaderboard_controls__OVoJI {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.Leaderboard_button__IHOCy {
+    background: #4fa3ff;
+    color: #fff;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 500;
+    transition: background 0.3s ease;
+}
+
+.Leaderboard_button__IHOCy:hover {
+    background: #3a8de8;
+}
+
+.Leaderboard_error__beX9s {
+    color: #ff5c5c;
+    text-align: center;
+}
+
+.Leaderboard_tableContainer__76r6F {
+    max-height: 300px;
+    overflow-y: auto;
+    border-radius: 8px;
+}
+
+.Leaderboard_table__UMJhl {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.Leaderboard_header__GbvE6 {
+    padding: 12px;
+    text-align: left;
+    font-weight: 600;
+    color: #ffffff;
+    border-bottom: 2px solid #4fa3ff;
+    background-color: rgba(0, 0, 0, 0.995);
+    position: -webkit-sticky;
+    position: sticky;
+    top: 0;
+    z-index: 1;
+}
+
+.Leaderboard_cell__I5CPD {
+    padding: 10px 12px;
+    border-bottom: 1px solid #333;
+}
+
+.Leaderboard_row__kwt5A:nth-child(even) {
+    background-color: rgba(0, 0, 0, 0.1);
+}
+
+.Leaderboard_emptyMessage__55SMf {
+    text-align: center;
+    margin-top: 16px;
+    color: #aaa;
+}
+
+/*!*************************************************************************************************************************************************************************************************************************************************************!*\
+  !*** css ./node_modules/next/dist/build/webpack/loaders/css-loader/src/index.js??ruleSet[1].rules[12].oneOf[12].use[2]!./node_modules/next/dist/build/webpack/loaders/postcss-loader/src/index.js??ruleSet[1].rules[12].oneOf[12].use[3]!./app/globals.css ***!
+  \*************************************************************************************************************************************************************************************************************************************************************/
+* {
+    box-sizing: border-box;
+    padding: 0;
+    margin: 0;
+}
+
+html,
+body {
+    max-width: 100vw;
+    overflow-x: hidden;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
+        'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
+        sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    height: 100%;
+}
+
+body {
+    color: #333;
+    background: linear-gradient(135deg, #764ba2 0%, #000000 100%);
+    background-attachment: fixed;
+}
+
+.container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    min-height: 100vh;
+    padding: 20px;
+}
+
+.main {
+    width: 100%;
+    max-width: 1200px;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+@media (prefers-color-scheme: dark) {
+    html {
+        color-scheme: dark;
+    }
+}
